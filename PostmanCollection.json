@@ -1,0 +1,72 @@
+{
+  "info": {
+    "name": "GitHub Connector API",
+    "_postman_id": "12345-abcde-67890",
+    "description": "Collection for testing GitHub Cloud Connector APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:5000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "Get Repositories",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:5000/api/github/repos/sumitsingh7773",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "github", "repos", "sumitsingh7773"]
+        }
+      }
+    },
+    {
+      "name": "Create Issue",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"owner\": \"sumitsingh7773\",\n  \"repo\": \"github-connector-app\",\n  \"title\": \"Test Issue\",\n  \"body\": \"Created via curl\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/github/create-issue",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "github", "create-issue"]
+        }
+      }
+    },
+    {
+      "name": "List Issues",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:5000/api/github/issues/sumitsingh7773/github-connector-app",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "github", "issues", "sumitsingh7773", "github-connector-app"]
+        }
+      }
+    }
+  ]
+}
